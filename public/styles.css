@@ -1,0 +1,245 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap');
+
+:root {
+  color-scheme: light dark;
+  font-family: 'IBM Plex Sans Thai', 'Noto Sans Thai', system-ui, -apple-system,
+    BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  line-height: 1.5;
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --surface-light: #f8fafc;
+  --text: #e2e8f0;
+  --text-dark: #0f172a;
+  --accent: #3b82f6;
+  --danger: #ef4444;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #0f172a 0%, #111827 100%);
+  color: var(--text);
+}
+
+main {
+  width: min(1100px, 90vw);
+  margin: 2rem auto 4rem;
+}
+
+.app-header {
+  width: min(1100px, 90vw);
+  margin: 2rem auto 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  color: var(--text);
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: clamp(1.5rem, 2vw, 2.5rem);
+}
+
+button {
+  border: none;
+  border-radius: 999px;
+  padding: 0.6rem 1.6rem;
+  font-weight: 600;
+  cursor: pointer;
+  background: var(--surface-light);
+  color: var(--text-dark);
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+button.primary {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 0 25px rgba(59, 130, 246, 0.35);
+}
+
+button:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.status {
+  min-height: 1.5rem;
+  margin-bottom: 1rem;
+  font-weight: 500;
+}
+
+.status.success {
+  color: #4ade80;
+}
+
+.status.error {
+  color: var(--danger);
+}
+
+.posts {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.post-card {
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 24px;
+  padding: 1.5rem;
+  backdrop-filter: blur(14px);
+}
+
+.post-card header {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.post-card .timestamp {
+  margin: 0;
+  font-size: 0.9rem;
+  color: rgba(226, 232, 240, 0.8);
+}
+
+.post-card .message {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.post-image {
+  width: 100%;
+  border-radius: 16px;
+  margin: 1rem 0;
+  max-height: 420px;
+  object-fit: cover;
+}
+
+.description {
+  margin-bottom: 1.5rem;
+  color: rgba(226, 232, 240, 0.85);
+}
+
+.permalink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--accent);
+}
+
+.comments {
+  background: rgba(15, 23, 42, 0.6);
+  border-radius: 16px;
+  padding: 1rem;
+}
+
+.comment-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.comment {
+  display: flex;
+  gap: 0.8rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.comment:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.comment .avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+}
+
+.comment .body {
+  flex: 1;
+}
+
+.comment .meta {
+  font-size: 0.85rem;
+  color: rgba(226, 232, 240, 0.75);
+  display: flex;
+  gap: 0.5rem;
+}
+
+.comment .message {
+  margin: 0.4rem 0 0.6rem;
+  color: #f8fafc;
+}
+
+.reply-panel summary {
+  cursor: pointer;
+  color: var(--accent);
+}
+
+.reply-form {
+  margin-top: 0.6rem;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.reply-form input {
+  flex: 1;
+  padding: 0.4rem 0.8rem;
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  background: transparent;
+  color: inherit;
+}
+
+.reply-form button {
+  padding: 0.4rem 1rem;
+  border-radius: 12px;
+  background: var(--accent);
+  color: #fff;
+}
+
+.reply-form.loading {
+  opacity: 0.6;
+}
+
+.empty {
+  margin: 0;
+  padding: 0.5rem 0;
+  color: rgba(226, 232, 240, 0.6);
+}
+
+.error {
+  color: var(--danger);
+}
+
+@media (max-width: 768px) {
+  .app-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .post-card header {
+    flex-direction: column;
+  }
+
+  .reply-form {
+    flex-direction: column;
+  }
+
+  .reply-form button {
+    width: 100%;
+  }
+}
