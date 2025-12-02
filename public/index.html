@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PageMonitor | Facebook Comment Dashboard</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <h1>PageMonitor</h1>
+        <p>ดูโพสต์และคอมเมนต์จาก Facebook Page พร้อมตอบกลับได้ทันที</p>
+      </div>
+      <button id="refreshBtn" class="primary">รีเฟรชโพสต์</button>
+    </header>
+
+    <main>
+      <section id="status" class="status" role="status" aria-live="polite"></section>
+      <section id="posts" class="posts"></section>
+    </main>
+
+    <template id="comment-template">
+      <article class="comment">
+        <img class="avatar" alt="" />
+        <div class="body">
+          <div class="meta">
+            <span class="author"></span>
+            <span class="timestamp"></span>
+          </div>
+          <p class="message"></p>
+          <details class="reply-panel">
+            <summary>ตอบกลับ</summary>
+            <form class="reply-form">
+              <input type="text" name="message" placeholder="พิมพ์ข้อความตอบกลับ" required />
+              <button type="submit">ส่ง</button>
+            </form>
+          </details>
+        </div>
+      </article>
+    </template>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
